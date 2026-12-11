@@ -1,0 +1,22 @@
+# Publicação no Render (plano grátis). O Render lê este arquivo ao criar um Blueprint.
+# A tela e as salas (WebSocket) saem do mesmo serviço; o https/wss é do próprio Render.
+services:
+  - type: web
+    name: pororoca
+    runtime: node
+    plan: free
+    region: oregon
+    # --include=dev: o build usa vite, esbuild e typescript, que estão em devDependencies.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /saude
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      # O Render define PORT sozinho (10000); o servidor já lê process.env.PORT.
+      # Opcionais, para ajustar o Hardcore sem mexer no código:
+      # - key: HARDCORE_VIDAS
+      #   value: 3
+      # - key: HARDCORE_RODADAS
+      #   value: 12

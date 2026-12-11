@@ -58,8 +58,16 @@ No PowerShell: `$env:HARDCORE_VIDAS=5; $env:HARDCORE_RODADAS=8; npm start`.
 
 Hoje, errar uma rodada custa a vida e a partida segue para a rodada seguinte (não repete a mesma).
 
+## Publicar no Render (plano grátis)
+
+O `render.yaml` na raiz descreve um Web Service Node: o build é `npm ci --include=dev && npm run build`, o start é `npm start` e o Render injeta `PORT` sozinho. A tela e o WebSocket saem do mesmo serviço, com https/wss do próprio Render. A checagem de saúde é `/saude`.
+
+1. No Render: **New +** → **Blueprint** → escolha o repositório → **Apply**.
+2. Quando o deploy terminar, abra o endereço `https://pororoca-xxxx.onrender.com`.
+
+Limites do plano grátis: o serviço dorme após cerca de 15 minutos sem acesso (o primeiro acesso depois disso leva cerca de 1 minuto) e as salas ficam só na memória, então um novo deploy ou reinício derruba as partidas em andamento.
+
 ## O que falta
 
 - Modo Impostor.
 - Sons de água e o restante das microinterações do protótipo em vídeo.
-- Publicar em um servidor para jogar pela internet.

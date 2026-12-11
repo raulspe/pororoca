@@ -3,6 +3,9 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "concurrently -k -n servidor,tela \"tsx watch src/server/index.ts\" \"vite\"",
     "build": "vite build && esbuild src/server/index.ts --bundle --platform=node --format=cjs --outfile=dist/server.cjs",
